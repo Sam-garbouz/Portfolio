@@ -6,6 +6,8 @@ Un portfolio moderne et professionnel créé avec Astro et déployé sur Vercel.
 
 [https://portfolio-sam-garbouz.vercel.app](https://portfolio-sam-garbouz.vercel.app)
 
+> ✅ Site déployé à l'URL personnalisée ci-dessus
+
 ## 🛠️ Technologies utilisées
 
 - **Astro** - Framework web statique
