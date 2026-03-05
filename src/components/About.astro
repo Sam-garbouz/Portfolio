@@ -1,0 +1,73 @@
+---
+// About section
+import { profileData } from '../data/profile.ts';
+---
+
+<section id="about" class="py-20">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16 reveal">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">À propos de moi</h2>
+      <p class="text-muted max-w-2xl mx-auto">
+        Découvrez mon parcours et mes motivations dans le domaine de l'informatique.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6 stagger">
+        <div class="flex items-start space-x-4 p-6 glass rounded-lg hover:bg-white/10 transition-all duration-300 hover:translate-y-[-4px] hover:shadow-lg group">
+          <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-mono font-bold text-lg">
+            01
+          </div>
+          <div class="flex-1">
+            <div class="h-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mb-4 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <p class="text-muted leading-relaxed">
+              Étudiant en informatique passionné par le développement web et les technologies émergentes. J'aime créer des solutions innovantes et apprendre de nouveaux outils.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4 p-6 glass rounded-lg hover:bg-white/10 transition-all duration-300 hover:translate-y-[-4px] hover:shadow-lg group">
+          <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-mono font-bold text-lg">
+            02
+          </div>
+          <div class="flex-1">
+            <div class="h-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mb-4 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <p class="text-muted leading-relaxed">
+              Mon objectif est de contribuer à des projets impactants tout en continuant à développer mes compétences techniques et soft skills.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="glass rounded-lg p-8 hover:bg-white/10 transition-colors">
+          <h3 class="text-xl font-bold mb-6">Informations rapides</h3>
+          <div class="space-y-4">
+            <div class="flex justify-between">
+              <span class="text-muted">Nom</span>
+              <span>{profileData.personal.firstName} {profileData.personal.lastName}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted">Titre</span>
+              <span>{profileData.personal.title}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted">Localisation</span>
+              <span>{profileData.personal.location}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted">Email</span>
+              <span>{profileData.personal.email}</span>
+            </div>
+            {profileData.personal.phone && (
+              <div class="flex justify-between">
+                <span class="text-muted">Téléphone</span>
+                <span>{profileData.personal.phone}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

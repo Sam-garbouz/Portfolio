@@ -1,0 +1,142 @@
+---
+// Header component with navigation and mobile menu
+import { profileData, navItems } from '../data/profile.ts';
+
+// Icon definitions (Lucide SVG paths)
+const icons = {
+  Github: 'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22',
+  Linkedin: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z M4 2a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+  Mail: 'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z m0 4l8 5 8-5V6l-8 5-8-5v2z',
+  Menu: 'M3 12h18M3 6h18M3 18h18',
+  X: 'M18 6L6 18M6 6l12 12',
+  ExternalLink: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3l5 5m0 0v-5m0 5h-5',
+  User: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  Code: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
+  GraduationCap: 'M22 10l-6-6-6 6 6 6 6-6z M22 10v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8 M22 10l-6 6 M16 10l-6 6',
+  Award: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+  FolderOpen: 'M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2-2z M3 7l4-4h12a2 2 0 0 1 2 2v2',
+  ChevronDown: 'M6 9l6 6 6-6'
+};
+---
+
+<header id="header" class="fixed top-0 w-full z-50 transition-all duration-300">
+  <div class="glass backdrop-blur-md border-b border-white/10">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center space-x-2 text-xl font-bold">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d={icons.Code}></path>
+        </svg>
+        <span>{profileData.personal.firstName} {profileData.personal.lastName}</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-6">
+        {navItems.map(item => (
+          <a href={item.href} class="flex items-center space-x-1 text-sm hover:text-accent transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d={icons[item.icon]}></path>
+            </svg>
+            <span>{item.name}</span>
+          </a>
+        ))}
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden p-2" aria-label="Toggle menu">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path id="menu-icon" d={icons.Menu}></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden md:hidden">
+    <div class="absolute right-0 top-0 h-full w-80 bg-secondary shadow-xl transform translate-x-full transition-transform duration-300">
+      <div class="p-6">
+        <button id="close-menu" class="absolute top-4 right-4 p-2" aria-label="Close menu">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d={icons.X}></path>
+          </svg>
+        </button>
+
+        <nav class="mt-12 space-y-4">
+          {navItems.map(item => (
+            <a href={item.href} class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/10 transition-colors" onclick="closeMenu()">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d={icons[item.icon]}></path>
+              </svg>
+              <span>{item.name}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <h3 class="text-sm font-medium text-muted mb-4">Suivez-moi</h3>
+          <div class="flex space-x-4">
+            {profileData.socialLinks.map(link => (
+              <a href={link.url} class="p-2 rounded-lg glass hover:bg-white/10 transition-colors" target="_blank" rel="noopener">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d={icons[link.icon]}></path>
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  header.shrunk .glass {
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  #mobile-menu.open {
+    display: block;
+  }
+
+  #mobile-menu.open .transform {
+    transform: translateX(0);
+  }
+
+  #menu-btn.active #menu-icon {
+    d: path('M18 6L6 18M6 6l12 12');
+  }
+</style>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeBtn = document.getElementById('close-menu');
+  let isOpen = false;
+
+  function toggleMenu() {
+    isOpen = !isOpen;
+    if (isOpen) {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    } else {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeMenu() {
+    isOpen = false;
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  menuBtn.addEventListener('click', toggleMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  mobileMenu.addEventListener('click', (e) => {
+    if (e.target === mobileMenu) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) closeMenu();
+  });
+</script>

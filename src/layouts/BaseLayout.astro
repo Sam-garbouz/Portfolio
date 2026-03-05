@@ -1,0 +1,233 @@
+---
+/**
+ * Base layout for the portfolio.
+ * Handles HTML structure, global styles, background effects, and scroll-reveal animations.
+ * Renders Header and Footer once.
+ */
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{Astro.props.title || 'Portfolio'}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <Header />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+  <BackToTop />
+
+  <style is:global>
+    :root {
+      /* Colors */
+      --bg-primary: #0a0f1e;
+      --bg-secondary: #111827;
+      --text-primary: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-accent: #3b82f6;
+      --border: #374151;
+      --glow: #3b82f6;
+      --success: #10b981;
+      --warning: #f59e0b;
+
+      /* Fonts */
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Dimensions */
+      --header-height: 80px;
+      --container-max: 1200px;
+      --radius: 8px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+      /* Gradients */
+      --gradient-primary: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      --gradient-accent: linear-gradient(135deg, #10b981, #3b82f6);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Grid background */
+    .grid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+    }
+
+    /* Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      animation: drift 20s infinite linear;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: var(--glow);
+      top: 10%;
+      left: 10%;
+    }
+
+    .orb-2 {
+      width: 200px;
+      height: 200px;
+      background: #8b5cf6;
+      bottom: 20%;
+      right: 15%;
+      animation-delay: -10s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(120deg); }
+      66% { transform: translate(-20px, 20px) rotate(240deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .stagger.revealed > *:nth-child(1) { transition-delay: 0.1s; }
+    .stagger.revealed > *:nth-child(2) { transition-delay: 0.2s; }
+    .stagger.revealed > *:nth-child(3) { transition-delay: 0.3s; }
+    .stagger.revealed > *:nth-child(4) { transition-delay: 0.4s; }
+    .stagger.revealed > *:nth-child(5) { transition-delay: 0.5s; }
+    .stagger.revealed > *:nth-child(6) { transition-delay: 0.6s; }
+
+    .stagger.revealed > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Selection */
+    ::selection {
+      background: rgba(59, 130, 246, 0.3);
+      color: var(--text-primary);
+    }
+
+    /* Focus */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--glow);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 6px;
+      background: var(--glow);
+      color: var(--text-primary);
+      padding: 8px;
+      text-decoration: none;
+      z-index: 1000;
+      transition: top 0.3s;
+    }
+
+    .skip-link:focus {
+      top: 6px;
+    }
+  </style>
+
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <script>
+    // Scroll reveal
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, observerOptions);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.reveal, .stagger').forEach(el => {
+        observer.observe(el);
+      });
+    });
+
+    // Header shrink on scroll
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > lastScroll && currentScroll > 100) {
+        header?.classList.add('shrunk');
+      } else {
+        header?.classList.remove('shrunk');
+      }
+      lastScroll = currentScroll;
+    });
+  </script>
+</body>
+</html>

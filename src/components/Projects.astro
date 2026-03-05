@@ -1,0 +1,54 @@
+---
+// Projects section
+import { profileData } from '../data/profile.ts';
+
+const icons = {
+  ExternalLink: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3l5 5m0 0v-5m0 5h-5',
+  ArrowRight: 'M5 12h14M12 5l7 7-7 7'
+};
+---
+
+<section id="projects" class="py-20">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16 reveal">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Projets</h2>
+      <p class="text-muted max-w-2xl mx-auto">
+        Découvrez les projets sur lesquels j'ai travaillé, mélangeant apprentissage et création.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 stagger">
+      {profileData.projects.map((project, index) => (
+        <div class="glass rounded-lg overflow-hidden hover:bg-white/10 transition-all duration-300 hover:translate-y-[-4px] hover:shadow-lg group">
+          <div class="h-1 bg-gradient-to-r from-blue-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-4xl font-bold text-muted font-mono opacity-20 group-hover:opacity-10 transition-opacity">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">{project.title}</h3>
+            <p class="text-muted text-sm leading-relaxed mb-4">{project.description}</p>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              {project.tags.map(tag => (
+                <span class="px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <a href={project.link} class="inline-flex items-center space-x-2 text-accent hover:text-accent/80 transition-colors font-medium" target="_blank" rel="noopener">
+              <span>Voir le projet</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d={icons.ArrowRight}></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

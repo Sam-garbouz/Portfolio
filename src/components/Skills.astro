@@ -1,0 +1,90 @@
+---
+// Skills section
+import { profileData } from '../data/profile.ts';
+
+const icons = {
+  Code: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
+  Code2: 'M16 18l6-6-6-6M8 6l-6 6 6 6', // FileCode
+  Coffee: 'M17 8h1a4 4 0 1 1 0 8H3a4 4 0 1 1 0-8h11M12 4v4M8 4v4M4 2v6', // Java
+  Globe: 'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z M2 12h20',
+  Palette: 'M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z',
+  GitBranch: 'M6 3v12m0 0l-4-4m4 4l4-4M6 21V9m12-6v6m0 0l-4-4m4 4l4-4',
+  Github: 'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22',
+  Terminal: 'M4 17l16 0M4 12l16 0M4 7l16 0',
+  Lightbulb: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 7 2c-1.3 0-2.6.4-3.5 1.5-.9 1-1.5 2.3-1.5 3.5 0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5M9 18h6M10 21h4',
+  Search: 'M21 21l-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0z',
+  Users: 'M17 20h5v-2a3 3 0 0 0-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm6 3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM7 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0z'
+};
+---
+
+<section id="skills" class="py-20">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16 reveal">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Compétences</h2>
+      <p class="text-muted max-w-2xl mx-auto">
+        Technologies et compétences que j'ai acquises au cours de mes études et projets.
+      </p>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="mb-16">
+      <div class="flex items-center justify-center mb-8">
+        <div class="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent flex-1"></div>
+        <h3 class="px-6 text-lg font-medium">Technical Skills</h3>
+        <div class="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent flex-1"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
+        {profileData.technicalSkills.map(category => (
+          <div class="glass rounded-lg p-6 hover:bg-white/10 transition-all duration-300 hover:translate-y-[-4px] hover:shadow-lg group">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d={icons.Code}></path>
+                </svg>
+              </div>
+              <h4 class="font-semibold">{category.category}</h4>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-4">
+              {category.skills.map(skill => (
+                <span class="px-3 py-1 bg-white/5 rounded-full text-sm border border-white/10">
+                  {skill.name}
+                </span>
+              ))}
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-muted font-mono">{category.skills.length} compétences</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Soft Skills -->
+    {profileData.softSkills && (
+      <div>
+        <div class="flex items-center justify-center mb-8">
+          <div class="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent flex-1"></div>
+          <h3 class="px-6 text-lg font-medium">Soft Skills</h3>
+          <div class="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent flex-1"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 stagger">
+          {profileData.softSkills.map(skill => (
+            <div class="glass rounded-lg p-6 hover:bg-white/10 transition-all duration-300 hover:translate-y-[-4px] hover:shadow-lg group">
+              <div class="flex items-center space-x-3 mb-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d={icons[skill.icon]}></path>
+                  </svg>
+                </div>
+                <h4 class="font-semibold">{skill.name}</h4>
+              </div>
+              <p class="text-muted text-sm leading-relaxed">{skill.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

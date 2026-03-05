@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
+import Certifications from '../components/Certifications.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+import { profileData } from '../data/profile.ts';
+---
+
+<BaseLayout title={`${profileData.personal.firstName} ${profileData.personal.lastName} - Portfolio`}>
+  <Hero />
+  <About />
+  <Skills />
+  <Education />
+  {profileData.certifications && <Certifications />}
+  <Projects />
+  <Contact />
+</BaseLayout>
